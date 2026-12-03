@@ -8,6 +8,23 @@
 
 <style>
 * { box-sizing: border-box; }
+    .hidden {
+    display: none !important;
+}
+
+/* Internal pages */
+.internal-page {
+    min-height: 80vh;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
 
 body {
     margin: 0;
@@ -200,7 +217,8 @@ select, input {
 
 <body>
 
-<div class="container">
+<div class="container" id="homePage">
+    
 
 <header>
     <h1>⚡ Study Quest</h1>
@@ -301,6 +319,16 @@ select, input {
 <section class="card">
     <h2>📚 Subject Tracking</h2>
     <div id="subjects"></div>
+</section>
+    <section class="card">
+    <h2>📐 Mathematics Tools</h2>
+    <p style="color:#aab3c5">
+        Explore tools designed to help you solve mathematical problems.
+    </p>
+
+    <button onclick="openTrigLab()">
+        Open TrigLab →
+    </button>
 </section>
 
 <section class="card">
