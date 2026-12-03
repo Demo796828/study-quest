@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,1143 +6,1482 @@
 <title>Study Quest</title>
 
 <style>
-* { box-sizing: border-box; }
-    .hidden {
-    display: none !important;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0d1220;color:#fff}
+.hidden{display:none!important}
+.container{max-width:1000px;margin:auto;padding:25px 15px}
+header{text-align:center;margin-bottom:25px}
+header h1{color:#8d83ff;font-size:35px}
+header p{color:#aab3c5}
+.card{background:#171f32;border:1px solid #2b3852;border-radius:18px;padding:22px;margin-bottom:18px}
+h2{color:#8d83ff;margin-top:0}
+button,select,input{border:0;border-radius:10px;padding:12px;margin:5px;font-size:15px}
+button{background:#7468ed;color:white;cursor:pointer}
+button:hover{opacity:.86}
+.secondary{background:#303c55}.green{background:#18875d}.red{background:#a83c53}
+select,input{background:#263149;color:white;max-width:100%}
+.timer{text-align:center}
+#clock{font-size:75px;font-weight:bold;margin:20px 0;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#222d43;padding:18px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#62d9d1;margin-bottom:7px}
+.progress{height:12px;background:#303c55;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#7468ed,#62d9d1);transition:width .3s}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.subject{margin:13px 0}
+.subject-bar{height:8px;background:#303c55;border-radius:20px;overflow:hidden;margin-top:6px}
+.subject-bar div{height:100%;background:#62d9d1}
+.achievement{background:#222d43;padding:12px;margin:8px 0;border-radius:10px}
+.achievement small,.history-item small{color:#aab3c5}
+.history-item{border-bottom:1px solid #303c55;padding:10px 0;font-size:14px}
+.history-item small{display:block;margin-top:5px}
+.history-toggle{display:block;margin:15px auto 5px;min-width:140px;background:#303c55}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263149;border:1px solid #62d9d1;padding:12px 18px;border-radius:12px;display:none;z-index:100;text-align:center}
+.site-footer{text-align:center;padding:25px 10px;margin-top:35px;color:#aaa;border-top:1px solid #333;font-size:13px}
+.site-footer strong{display:block;color:#fff;font-size:15px;margin:8px 0}
+.site-footer small{color:#777}
+
+@media(max-width:600px){
+#clock{font-size:55px}
+.stats{grid-template-columns:1fr 1fr}
 }
 
-/* Internal pages */
-.internal-page {
-    min-height: 80vh;
+/* ================= TRIGLAB STYLES ================= */
+
+#trigLabPage{
+direction:ltr;
+max-width:none;
+min-height:100vh;
+padding:0;
+background:#0b1220;
+color:#e8eefc
 }
 
-.page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
+#trigLabPage *{box-sizing:border-box}
+
+#trigLabPage .trig-shell{
+display:flex;
+min-height:100vh
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #0d1220;
-    color: white;
+#trigLabPage .trig-sidebar{
+width:245px;
+flex-shrink:0;
+background:#111b2e;
+border-right:1px solid #263653;
+padding:25px 16px
 }
 
-.container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 25px 15px;
+#trigLabPage .brand{
+font-size:25px;
+font-weight:bold;
+color:#8d83ff;
+margin:5px 8px 28px
 }
 
-header {
-    text-align: center;
-    margin-bottom: 25px;
+#trigLabPage .nav-btn{
+display:block;
+width:100%;
+text-align:left;
+background:transparent;
+color:#b9c6dc;
+margin:6px 0;
+padding:13px;
+border:1px solid transparent
 }
 
-header h1 {
-    color: #8d83ff;
-    font-size: 35px;
+#trigLabPage .nav-btn.active,
+#trigLabPage .nav-btn:hover{
+background:#202d47;
+border-color:#344666;
+color:#fff
 }
 
-header p { color: #aab3c5; }
-
-.card {
-    background: #171f32;
-    border: 1px solid #2b3852;
-    border-radius: 18px;
-    padding: 22px;
-    margin-bottom: 18px;
+#trigLabPage .trig-main{
+flex:1;
+min-width:0;
+padding:28px;
+max-width:1250px;
+margin:auto;
+width:100%
 }
 
-h2 {
-    color: #8d83ff;
-    margin-top: 0;
+#trigLabPage .trig-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:22px
 }
 
-.timer { text-align: center; }
-
-#clock {
-    font-size: 75px;
-    font-weight: bold;
-    margin: 20px 0;
-    font-variant-numeric: tabular-nums;
+#trigLabPage .trig-top h1{
+margin:0;
+color:#8d83ff;
+font-size:30px
 }
 
-button, select, input {
-    border: none;
-    border-radius: 10px;
-    padding: 12px;
-    margin: 5px;
-    font-size: 15px;
+#trigLabPage .trig-panel{display:none}
+#trigLabPage .trig-panel.active{display:block}
+
+#trigLabPage .trig-card{
+background:#151f33;
+border:1px solid #293a59;
+border-radius:16px;
+padding:22px;
+margin:16px 0
 }
 
-button {
-    background: #7468ed;
-    color: white;
-    cursor: pointer;
+#trigLabPage h2{
+color:#8d83ff;
+margin:0 0 12px
 }
 
-button:hover { opacity: .85; }
+#trigLabPage h3{color:#62d9d1}
 
-button:disabled {
-    opacity: .45;
-    cursor: not-allowed;
+#trigLabPage p{
+color:#aab8ce;
+line-height:1.6
 }
 
-.secondary { background: #303c55; }
-.green { background: #18875d; }
-.red { background: #a83c53; }
-
-select, input {
-    background: #263149;
-    color: white;
+#trigLabPage label{
+display:block;
+color:#cbd6e8;
+margin:8px 0 4px
 }
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+#trigLabPage input{
+width:100%;
+margin:4px 0 12px;
+background:#202d45;
+border:1px solid #344666;
+color:#fff
 }
 
-.stat {
-    background: #222d43;
-    padding: 18px;
-    border-radius: 12px;
-    text-align: center;
+#trigLabPage .fields{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px
 }
 
-.stat strong {
-    display: block;
-    font-size: 25px;
-    color: #62d9d1;
-    margin-bottom: 7px;
+#trigLabPage .actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:8px
 }
 
-.progress {
-    height: 12px;
-    background: #303c55;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 12px 0;
+#trigLabPage .primary{background:#7468ed}
+
+#trigLabPage .result{
+margin-top:16px;
+padding:16px;
+border-radius:12px;
+background:#0e192b;
+border:1px solid #344666;
+line-height:1.8;
+white-space:pre-line
 }
 
-.progress div {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #7468ed, #62d9d1);
-    transition: width .3s;
+#trigLabPage .result.error{
+border-color:#a83c53;
+color:#ffb8c5
 }
 
-.row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    align-items: center;
-    flex-wrap: wrap;
+#trigLabPage .result.success{
+border-color:#18875d;
+color:#b9f5dc
 }
 
-.subject { margin: 13px 0; }
-
-.subject-bar {
-    height: 8px;
-    background: #303c55;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 6px;
+#trigLabPage .formula{
+padding:12px;
+margin:9px 0;
+border-radius:10px;
+background:#202d45;
+color:#e4ebfa
 }
 
-.subject-bar div {
-    height: 100%;
-    background: #62d9d1;
+#trigLabPage .muted{
+color:#9eacc2;
+font-size:13px
 }
 
-.achievement {
-    background: #222d43;
-    padding: 12px;
-    margin: 8px 0;
-    border-radius: 10px;
-}
+#trigLabPage .back-btn{background:#303c55}
 
-.achievement small { color: #aab3c5; }
-
-.history-item {
-    border-bottom: 1px solid #303c55;
-    padding: 10px 0;
-    font-size: 14px;
+@media(max-width:760px){
+#trigLabPage .trig-shell{display:block}
+#trigLabPage .trig-sidebar{
+width:100%;
+padding:12px;
+border-right:0;
+border-bottom:1px solid #263653
 }
-
-.history-item small {
-    display: block;
-    color: #aab3c5;
-    margin-top: 5px;
+#trigLabPage .brand{margin:5px 8px 10px}
+#trigLabPage .nav-list{
+display:flex;
+overflow-x:auto;
+gap:5px
 }
-    .history-toggle {
-    display: block;
-    margin: 15px auto 5px;
-    min-width: 140px;
-    background: #303c55;
-    border: 1px solid #465574;
-    transition: .2s;
+#trigLabPage .nav-btn{
+white-space:nowrap;
+width:auto;
+flex-shrink:0;
+margin:3px;
+padding:10px
 }
-
-.history-toggle:hover {
-    background: #405071;
-}
-
-#toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #263149;
-    border: 1px solid #62d9d1;
-    padding: 12px 18px;
-    border-radius: 12px;
-    display: none;
-    z-index: 10;
-    text-align: center;
-}
-
-@media(max-width:600px) {
-    #clock { font-size: 55px; }
-    .stats { grid-template-columns: 1fr 1fr; }
+#trigLabPage .trig-main{padding:17px}
+#trigLabPage .fields{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
+<!-- ================= STUDY QUEST HOME ================= -->
+
 <div class="container" id="homePage">
-    
 
 <header>
-    <h1>⚡ Study Quest</h1>
-    <p>Every Second Counts — رحلة الإنجاز</p>
+<h1>⚡ Study Quest</h1>
+<p>Every Second Counts — رحلة الإنجاز</p>
 </header>
 
 <section class="card timer">
+<h2>Focus Timer</h2>
 
-    <h2>Focus Timer</h2>
+<div id="clock">25:00</div>
 
-    <div id="clock">25:00</div>
+<div class="progress">
+<div id="timerProgress"></div>
+</div>
 
-    <div class="progress">
-        <div id="timerProgress"></div>
-    </div>
+<div>
+<button class="secondary" onclick="setMode(25,5)">25 / 5</button>
+<button class="secondary" onclick="setMode(50,10)">50 / 10</button>
+<button class="secondary" onclick="setMode(60,15)">60 / 15</button>
+</div>
 
-    <div>
-        <button class="secondary" onclick="setMode(25,5)">25 / 5</button>
-        <button class="secondary" onclick="setMode(50,10)">50 / 10</button>
-        <button class="secondary" onclick="setMode(60,15)">60 / 15</button>
-    </div>
+<p>اختر المادة:</p>
 
-    <p>اختر المادة:</p>
+<select id="subject">
+<option>Math</option>
+<option>Science</option>
+<option>English</option>
+<option>Arabic</option>
+<option>Studies</option>
+<option>Other</option>
+</select>
 
-    <select id="subject">
-        <option>Math</option>
-        <option>Science</option>
-        <option>English</option>
-        <option>Arabic</option>
-        <option>Studies</option>
-        <option>Other</option>
-    </select>
+<div>
+<button class="green" onclick="startTimer()">ابدأ</button>
+<button class="secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
+<button class="red" onclick="resetTimer()">إنهاء الجلسة</button>
+</div>
 
-    <div>
-        <button class="green" id="startBtn" onclick="startTimer()">ابدأ</button>
-        <button class="secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
-        <button class="red" onclick="resetTimer()">إنهاء الجلسة</button>
-    </div>
+<div>
+<button class="secondary" onclick="startBreak()">ابدأ الاستراحة</button>
+</div>
 
-    <div>
-        <button class="secondary" onclick="startBreak()">ابدأ الاستراحة</button>
-    </div>
-
-    <p id="timerStatus">جاهز للانطلاق!</p>
-
+<p id="timerStatus">جاهز للانطلاق!</p>
 </section>
 
 <section class="card">
-    <h2>🏆 Dashboard</h2>
+<h2>🏆 Dashboard</h2>
 
-    <div class="stats">
-        <div class="stat">
-            <strong id="xp">0</strong>
-            XP
-        </div>
+<div class="stats">
+<div class="stat"><strong id="xp">0</strong>XP</div>
+<div class="stat"><strong id="totalHours">0h 00m</strong>إجمالي المذاكرة</div>
+<div class="stat"><strong id="examCount">0</strong>امتحانات مكتملة</div>
+<div class="stat"><strong id="achievementCount">0</strong>إنجازات</div>
+</div>
 
-        <div class="stat">
-            <strong id="totalHours">0h 00m</strong>
-            إجمالي المذاكرة
-        </div>
+<h3>Level: <span id="level">Beginner</span></h3>
 
-        <div class="stat">
-            <strong id="examCount">0</strong>
-            امتحانات مكتملة
-        </div>
+<div class="progress">
+<div id="levelProgress"></div>
+</div>
 
-        <div class="stat">
-            <strong id="achievementCount">0</strong>
-            إنجازات
-        </div>
-    </div>
-
-    <h3>Level: <span id="level">Beginner</span></h3>
-
-    <div class="progress">
-        <div id="levelProgress"></div>
-    </div>
-
-    <p id="levelText">0 XP</p>
+<p id="levelText">0 XP</p>
 </section>
 
 <section class="card">
-    <h2>🎯 Daily Goal</h2>
+<h2>🎯 Daily Goal</h2>
 
-    <div class="row">
-        <label>هدفك اليومي بالساعات:</label>
-        <input type="number" id="dailyGoal" min="1" max="12" value="2">
-        <button onclick="saveGoal()">حفظ</button>
-    </div>
+<div class="row">
+<label>هدفك اليومي بالساعات:</label>
+<input type="number" id="dailyGoal" min="1" max="12" value="2">
+<button onclick="saveGoal()">حفظ</button>
+</div>
 
-    <p id="dailyProgressText">0 / 2 ساعة</p>
+<p id="dailyProgressText">0 / 2 ساعة</p>
 
-    <div class="progress">
-        <div id="dailyProgress"></div>
-    </div>
+<div class="progress">
+<div id="dailyProgress"></div>
+</div>
 </section>
 
 <section class="card">
-    <h2>📚 Subject Tracking</h2>
-    <div id="subjects"></div>
+<h2>📚 Subject Tracking</h2>
+<div id="subjects"></div>
 </section>
-    <section class="card">
-    <h2>📐 Mathematics Tools</h2>
-    <p style="color:#aab3c5">
-        Explore tools designed to help you solve mathematical problems.
-    </p>
 
-    <button onclick="openTrigLab()">
-        Open TrigLab →
-    </button>
+<!-- MATHEMATICS TOOLS -->
+
+<section class="card">
+<h2>📐 Mathematics Tools</h2>
+<p style="color:#aab3c5">Explore tools designed to help you solve mathematical problems.</p>
+<button onclick="openTrigLab()">Open TrigLab →</button>
 </section>
 
 <section class="card">
-    <h2>🎖️ Challenges & Rewards</h2>
+<h2>🎖️ Challenges & Rewards</h2>
 
-    <button onclick="reward('homework')">
-        واجب كامل +15 XP
-    </button>
+<button onclick="reward('homework')">واجب كامل +15 XP</button>
+<button onclick="reward('lesson')">إنهاء درس +20 XP</button>
+<button onclick="reward('exam')">امتحان شامل +25 XP</button>
+<button onclick="reward('review')">مراجعة الأخطاء +10 XP</button>
 
-    <button onclick="reward('lesson')">
-        إنهاء درس +20 XP
-    </button>
-
-    <button onclick="reward('exam')">
-        امتحان شامل +25 XP
-    </button>
-
-    <button onclick="reward('review')">
-        مراجعة الأخطاء +10 XP
-    </button>
-
-    <p style="color:#aab3c5;font-size:13px">
-        تُضاف المكافآت بعد إتمام النشاط وتصحيحه أو مراجعته فعلًا.
-    </p>
+<p style="color:#aab3c5;font-size:13px">
+تُضاف المكافآت بعد إتمام النشاط وتصحيحه أو مراجعته فعلًا.
+</p>
 </section>
 
 <section class="card">
-    <h2>🏅 Achievements</h2>
-    <div id="achievements">لا توجد إنجازات حتى الآن.</div>
+<h2>🏅 Achievements</h2>
+<div id="achievements">لا توجد إنجازات حتى الآن.</div>
 </section>
 
 <section class="card">
-    <h2>📜 Activity History</h2>
-
-    <div id="history">ابدأ رحلتك!</div>
-
-    <button onclick="exportData()">تصدير نسخة احتياطية</button>
+<h2>📜 Activity History</h2>
+<div id="history">ابدأ رحلتك!</div>
+<button onclick="exportData()">تصدير نسخة احتياطية</button>
 </section>
+
+<footer class="site-footer">
+<p>Made with passion & curiosity</p>
+<strong>By Adam wael</strong>
+<small>Study Quest © 2026</small>
+</footer>
 
 </div>
+
+<!-- ================= COMPLETE TRIGLAB APP ================= -->
+
+<section id="trigLabPage" class="hidden">
+
+<div class="trig-shell">
+
+<aside class="trig-sidebar">
+
+<div class="brand">📐 TrigLab</div>
+
+<div class="nav-list">
+<button class="nav-btn active" data-panel="solver">Triangle Solver</button>
+<button class="nav-btn" data-panel="polar">POL / REC</button>
+<button class="nav-btn" data-panel="pythagoras">Pythagorean</button>
+<button class="nav-btn" data-panel="formulas">Formula Reference</button>
+</div>
+
+</aside>
+
+<main class="trig-main">
+
+<div class="trig-top">
+<div>
+<h1>TrigLab</h1>
+<p style="margin:6px 0">Your mathematics workspace</p>
+</div>
+
+<button class="back-btn" onclick="backToStudyQuest()">← Back to Study Quest</button>
+</div>
+
+<!-- TRIANGLE SOLVER -->
+
+<section class="trig-panel active" id="panel-solver">
+
+<div class="trig-card">
+<h2>Triangle Solver</h2>
+
+<p>
+Enter any two known sides, or one side and one acute angle.
+The solver calculates the missing values when the information is sufficient.
+</p>
+
+<div class="fields">
+
+<div>
+<label for="triO">Opposite (O)</label>
+<input id="triO" type="number" min="0" step="any" placeholder="e.g. 3">
+</div>
+
+<div>
+<label for="triA">Adjacent (A)</label>
+<input id="triA" type="number" min="0" step="any" placeholder="e.g. 4">
+</div>
+
+<div>
+<label for="triH">Hypotenuse (H)</label>
+<input id="triH" type="number" min="0" step="any" placeholder="e.g. 5">
+</div>
+
+<div>
+<label for="triTheta">Angle θ (degrees)</label>
+<input id="triTheta" type="number" min="0" max="90" step="any" placeholder="e.g. 36.87">
+</div>
+
+</div>
+
+<div class="actions">
+<button class="primary" onclick="calculateTriangle()">Calculate</button>
+<button class="back-btn" onclick="clearTriangle()">Clear</button>
+</div>
+
+<div id="triResult" class="result" aria-live="polite">
+Your result will appear here.
+</div>
+
+<p class="muted">
+Rules: O, A and H must be positive. H must be greater than either leg.
+θ must be between 0° and 90°. Supplied values are checked for consistency.
+</p>
+
+</div>
+</section>
+
+<!-- POLAR COORDINATES -->
+
+<section class="trig-panel" id="panel-polar">
+
+<div class="trig-card">
+<h2>POL — Cartesian to Polar</h2>
+<p>Convert x and y coordinates into radius r and angle θ.</p>
+
+<div class="fields">
+<div>
+<label for="polX">X coordinate</label>
+<input id="polX" type="number" step="any" placeholder="e.g. 3">
+</div>
+
+<div>
+<label for="polY">Y coordinate</label>
+<input id="polY" type="number" step="any" placeholder="e.g. 4">
+</div>
+</div>
+
+<button class="primary" onclick="calculatePOL()">Convert with POL</button>
+
+<div id="polResult" class="result" aria-live="polite">
+POL result will appear here.
+</div>
+</div>
+
+<div class="trig-card">
+<h2>REC — Polar to Cartesian</h2>
+<p>Convert radius r and angle θ into x and y coordinates.</p>
+
+<div class="fields">
+<div>
+<label for="recR">Radius (r)</label>
+<input id="recR" type="number" min="0" step="any" placeholder="e.g. 5">
+</div>
+
+<div>
+<label for="recTheta">Angle θ (degrees)</label>
+<input id="recTheta" type="number" step="any" placeholder="e.g. 53.13">
+</div>
+</div>
+
+<button class="primary" onclick="calculateREC()">Convert with REC</button>
+
+<div id="recResult" class="result" aria-live="polite">
+REC result will appear here.
+</div>
+</div>
+
+</section>
+
+<!-- PYTHAGOREAN -->
+
+<section class="trig-panel" id="panel-pythagoras">
+
+<div class="trig-card">
+<h2>Pythagorean Theorem</h2>
+<p>Enter any two sides to calculate the third, or enter all three to verify the triangle.</p>
+
+<div class="fields">
+<div>
+<label for="pyA">Side A</label>
+<input id="pyA" type="number" min="0" step="any" placeholder="e.g. 6">
+</div>
+
+<div>
+<label for="pyB">Side B</label>
+<input id="pyB" type="number" min="0" step="any" placeholder="e.g. 8">
+</div>
+
+<div>
+<label for="pyC">Hypotenuse C</label>
+<input id="pyC" type="number" min="0" step="any" placeholder="e.g. 10">
+</div>
+</div>
+
+<div class="actions">
+<button class="primary" onclick="calculatePythagoras()">Calculate</button>
+<button class="back-btn" onclick="clearPythagoras()">Clear</button>
+</div>
+
+<div id="pyResult" class="result" aria-live="polite">
+Your result will appear here.
+</div>
+</div>
+
+</section>
+
+<!-- FORMULA REFERENCE -->
+
+<section class="trig-panel" id="panel-formulas">
+
+<div class="trig-card">
+<h2>Formula Reference</h2>
+
+<h3>Right-triangle trigonometry</h3>
+
+<div class="formula">sin(θ) = Opposite / Hypotenuse = O / H</div>
+<div class="formula">cos(θ) = Adjacent / Hypotenuse = A / H</div>
+<div class="formula">tan(θ) = Opposite / Adjacent = O / A</div>
+<div class="formula">θ = sin⁻¹(O/H) = cos⁻¹(A/H) = tan⁻¹(O/A)</div>
+
+<h3>Pythagorean theorem</h3>
+
+<div class="formula">H² = O² + A²</div>
+<div class="formula">O = √(H² − A²)　　A = √(H² − O²)</div>
+
+<h3>Angle relationship</h3>
+<div class="formula">θ + β = 90°</div>
+
+<h3>Polar coordinates</h3>
+
+<div class="formula">r = √(x² + y²)</div>
+<div class="formula">θ = atan2(y, x)</div>
+<div class="formula">x = r cos(θ)　　y = r sin(θ)</div>
+
+<p class="muted">The calculator displays angles in degrees.</p>
+</div>
+
+</section>
+
+</main>
+</div>
+</section>
 
 <div id="toast"></div>
 
 <script>
 
-// ==========================
-// ACHIEVEMENT SOUND
-// ==========================
+// ================= STUDY QUEST =================
 
-let audioContext = null;
-let lastSoundTime = 0;
+let audioContext=null,lastSoundTime=0;
 
-function prepareAudio() {
-    try {
-        const AudioClass =
-            window.AudioContext || window.webkitAudioContext;
-
-        if (!AudioClass) return;
-
-        if (!audioContext) {
-            audioContext = new AudioClass();
-        }
-
-        if (audioContext.state === "suspended") {
-            audioContext.resume().catch(() => {});
-        }
-    } catch (error) {
-        console.log("Audio unavailable:", error);
-    }
+function prepareAudio(){
+try{
+const C=window.AudioContext||window.webkitAudioContext;
+if(!C)return;
+if(!audioContext)audioContext=new C();
+if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+}catch(e){}
 }
 
-function playAchievementSound() {
-    prepareAudio();
+function playAchievementSound(){
+prepareAudio();
+if(!audioContext)return;
 
-    if (!audioContext) return;
+const play=()=>{
+if(audioContext.state!=="running")return;
 
-    const play = () => {
-        if (audioContext.state !== "running") return;
+const now=Date.now();
+if(now-lastSoundTime<350)return;
+lastSoundTime=now;
 
-        // منع تداخل النغمات عند حدوث مكافأتين معًا
-        const now = Date.now();
+[659.25,783.99,987.77].forEach((f,i)=>{
+const o=audioContext.createOscillator();
+const g=audioContext.createGain();
+const t=audioContext.currentTime+i*.13;
 
-        if (now - lastSoundTime < 350) return;
-        lastSoundTime = now;
+o.type="sine";
+o.frequency.value=f;
 
-        const notes = [659.25, 783.99, 987.77];
-        const start = audioContext.currentTime;
+g.gain.setValueAtTime(.0001,t);
+g.gain.exponentialRampToValueAtTime(.16,t+.025);
+g.gain.exponentialRampToValueAtTime(.0001,t+.32);
 
-        notes.forEach((frequency, index) => {
-            const oscillator = audioContext.createOscillator();
-            const gain = audioContext.createGain();
+o.connect(g);
+g.connect(audioContext.destination);
 
-            const noteStart = start + index * 0.13;
-
-            oscillator.type = "sine";
-            oscillator.frequency.value = frequency;
-
-            gain.gain.setValueAtTime(0.0001, noteStart);
-            gain.gain.exponentialRampToValueAtTime(
-                0.16, noteStart + 0.025
-            );
-            gain.gain.exponentialRampToValueAtTime(
-                0.0001, noteStart + 0.32
-            );
-
-            oscillator.connect(gain);
-            gain.connect(audioContext.destination);
-
-            oscillator.start(noteStart);
-            oscillator.stop(noteStart + 0.34);
-        });
-    };
-
-    if (audioContext.state === "suspended") {
-        audioContext.resume().then(play).catch(() => {});
-    } else {
-        play();
-    }
-}
-
-// ==========================
-// DATA & STORAGE
-// ==========================
-
-const KEY = "studyQuestData";
-
-let data = JSON.parse(localStorage.getItem(KEY)) || {
-    xp: 0,
-    totalSeconds: 0,
-    subjects: {},
-    daily: {},
-    goal: 2,
-    exams: 0,
-    examDates: {},
-    achievements: [],
-    history: [],
-    hourAwards: 0
+o.start(t);
+o.stop(t+.34);
+});
 };
 
-const today = () => new Date().toLocaleDateString("en-CA");
-
-function save() {
-    localStorage.setItem(KEY, JSON.stringify(data));
+if(audioContext.state==="suspended")
+audioContext.resume().then(play).catch(()=>{});
+else play();
 }
 
-function notify(message) {
-    const box = document.getElementById("toast");
+const KEY="studyQuestData";
 
-    box.textContent = message;
-    box.style.display = "block";
+const defaultData={
+xp:0,
+totalSeconds:0,
+subjects:{},
+daily:{},
+goal:2,
+exams:0,
+examDates:{},
+achievements:[],
+history:[],
+hourAwards:0
+};
 
-    setTimeout(() => {
-        box.style.display = "none";
-    }, 2500);
+let data;
+
+try{
+data={...defaultData,...JSON.parse(localStorage.getItem(KEY)||"null")};
+}catch(e){
+data={...defaultData};
 }
 
-function history(message) {
-    data.history.unshift({
-        message,
-        date: new Date().toLocaleString("ar-EG")
-    });
+const today=()=>new Date().toLocaleDateString("en-CA");
 
-    data.history = data.history.slice(0, 50);
+function save(){
+localStorage.setItem(KEY,JSON.stringify(data));
 }
 
-function addXP(points, message) {
-    data.xp += points;
-
-    history(message + " (+" + points + " XP)");
-
-    save();
-    render();
-
-    notify(message + " +" + points + " XP");
-
-    playAchievementSound();
+function notify(message){
+const b=document.getElementById("toast");
+b.textContent=message;
+b.style.display="block";
+clearTimeout(notify.timer);
+notify.timer=setTimeout(()=>b.style.display="none",2500);
 }
 
-// ==========================
-// TIMER
-// ==========================
-
-let focusMinutes = 25;
-let breakMinutes = 5;
-
-let remaining = 1500;
-let running = false;
-let isBreak = false;
-let interval = null;
-let lastTick = 0;
-let currentSubject = "Math";
-
-function formatTime(seconds) {
-    const m = Math.floor(seconds / 60);
-    const s = seconds % 60;
-
-    return String(m).padStart(2, "0") + ":" +
-           String(s).padStart(2, "0");
+function addHistoryEntry(message){
+data.history.unshift({
+message,
+date:new Date().toLocaleString("ar-EG")
+});
+data.history=data.history.slice(0,50);
 }
 
-function updateClock() {
-    document.getElementById("clock").textContent =
-        formatTime(remaining);
-
-    const total = (isBreak ? breakMinutes : focusMinutes) * 60;
-
-    document.getElementById("timerProgress").style.width =
-        (100 * (1 - remaining / total)) + "%";
+function addXP(points,message){
+data.xp+=points;
+addHistoryEntry(message+" (+"+points+" XP)");
+save();
+render();
+notify(message+" +"+points+" XP");
+playAchievementSound();
 }
 
-function setMode(focus, rest) {
-    if (running) {
-        notify("أوقف المؤقت أولًا");
-        return;
-    }
+// ================= TIMER =================
 
-    focusMinutes = focus;
-    breakMinutes = rest;
-    isBreak = false;
-    remaining = focusMinutes * 60;
+let focusMinutes=25;
+let breakMinutes=5;
+let remaining=1500;
+let running=false;
+let isBreak=false;
+let interval=null;
+let lastTick=0;
+let currentSubject="Math";
 
-    updateClock();
-    saveTimer();
+function formatTime(s){
+return String(Math.floor(s/60)).padStart(2,"0")+":"+
+String(s%60).padStart(2,"0");
 }
 
-function recordSecond() {
-    data.totalSeconds++;
+function updateClock(){
+document.getElementById("clock").textContent=formatTime(remaining);
 
-    data.subjects[currentSubject] =
-        (data.subjects[currentSubject] || 0) + 1;
+const total=(isBreak?breakMinutes:focusMinutes)*60;
 
-    data.daily[today()] =
-        (data.daily[today()] || 0) + 1;
-
-    if (data.totalSeconds % 3600 === 0) {
-        data.xp += 10;
-        data.hourAwards++;
-
-        unlock(
-            "hour-" + data.hourAwards,
-            "ساعة مذاكرة #" + data.hourAwards,
-            "أكملت ساعة مذاكرة فعلية",
-            "⏱️"
-        );
-
-        history("ساعة مذاكرة مكتملة (+10 XP)");
-        notify("ساعة كاملة! +10 XP 🏆");
-
-        playAchievementSound();
-    }
-
-    checkDailyGoal();
+document.getElementById("timerProgress").style.width=
+(100*(1-remaining/total))+"%";
 }
 
-function tick() {
-    if (!running) return;
-
-    const now = Date.now();
-    const elapsed = Math.floor((now - lastTick) / 1000);
-
-    if (elapsed <= 0) return;
-
-    lastTick += elapsed * 1000;
-
-    if (!isBreak) {
-        for (let i = 0; i < elapsed; i++) {
-            recordSecond();
-        }
-    }
-
-    remaining = Math.max(0, remaining - elapsed);
-
-    updateClock();
-    save();
-    render();
-
-    if (remaining === 0) {
-        running = false;
-
-        clearInterval(interval);
-        interval = null;
-
-        document.getElementById("timerStatus").textContent =
-            "انتهت الجلسة! أحسنت.";
-
-        notify("انتهت الجلسة!");
-
-        if (!isBreak) {
-            playAchievementSound();
-        }
-
-        saveTimer();
-        save();
-        render();
-    }
+function setMode(f,r){
+if(running){
+notify("أوقف المؤقت أولًا");
+return;
 }
 
-function startTimer() {
-    if (running) return;
+focusMinutes=f;
+breakMinutes=r;
+isBreak=false;
+remaining=f*60;
 
-    prepareAudio();
-
-    if (remaining <= 0) {
-        remaining = (isBreak ? breakMinutes : focusMinutes) * 60;
-    }
-
-    currentSubject = document.getElementById("subject").value;
-
-    running = true;
-    lastTick = Date.now();
-
-    interval = setInterval(tick, 250);
-
-    document.getElementById("timerStatus").textContent =
-        isBreak ? "وقت الراحة" : "المذاكرة جارية...";
-
-    saveTimer();
+updateClock();
+saveTimer();
 }
 
-function pauseTimer() {
-    if (!running) return;
+function unlock(id,title,description,emoji){
+if(data.achievements.some(a=>a.id===id))return;
 
-    tick();
+data.achievements.push({
+id,
+title,
+description,
+emoji,
+date:new Date().toLocaleDateString("ar-EG")
+});
 
-    running = false;
-
-    clearInterval(interval);
-    interval = null;
-
-    saveTimer();
-
-    document.getElementById("timerStatus").textContent =
-        "المؤقت متوقف مؤقتًا.";
+addHistoryEntry("إنجاز جديد: "+title);
 }
 
-function resetTimer() {
-    if (running) tick();
+function checkDailyGoal(){
+const sec=data.daily[today()]||0;
 
-    running = false;
-
-    clearInterval(interval);
-    interval = null;
-
-    remaining = (isBreak ? breakMinutes : focusMinutes) * 60;
-
-    updateClock();
-    saveTimer();
-
-    document.getElementById("timerStatus").textContent =
-        "الجلسة انتهت. وقتك المسجل محفوظ.";
+if(sec>=data.goal*3600&&!data.daily[today()+"_awarded"]){
+data.daily[today()+"_awarded"]=true;
+data.xp+=10;
+addHistoryEntry("تحقيق هدف اليوم (+10 XP)");
+notify("حققت هدفك اليومي! +10 XP");
+playAchievementSound();
+}
 }
 
-function startBreak() {
-    if (running) {
-        notify("أوقف المؤقت أولًا");
-        return;
-    }
+function checkAchievements(){
+if(data.exams>=10)
+unlock("exam10","Exam Hunter","أنهيت 10 امتحانات","🎯");
 
-    isBreak = !isBreak;
+if(data.totalSeconds>=36000)
+unlock("tenHours","10 Hours","وصلت إلى 10 ساعات مذاكرة","🔥");
 
-    remaining = (isBreak ? breakMinutes : focusMinutes) * 60;
-
-    updateClock();
-
-    document.getElementById("timerStatus").textContent =
-        isBreak ? "وضع الاستراحة" : "وضع التركيز";
-
-    saveTimer();
+if(data.totalSeconds>=180000)
+unlock("fiftyHours","50 Hours","وصلت إلى 50 ساعة مذاكرة","🏆");
 }
 
-// ==========================
-// TIMER PERSISTENCE
-// ==========================
+function recordSecond(){
+data.totalSeconds++;
 
-function saveTimer() {
-    localStorage.setItem("studyQuestTimer", JSON.stringify({
-        remaining,
-        running,
-        isBreak,
-        focusMinutes,
-        breakMinutes,
-        lastTick,
-        currentSubject
-    }));
+data.subjects[currentSubject]=(data.subjects[currentSubject]||0)+1;
+data.daily[today()]=(data.daily[today()]||0)+1;
+
+if(data.totalSeconds%3600===0){
+data.xp+=10;
+data.hourAwards++;
+
+unlock(
+"hour-"+data.hourAwards,
+"ساعة مذاكرة #"+data.hourAwards,
+"أكملت ساعة مذاكرة فعلية",
+"⏱️"
+);
+
+addHistoryEntry("ساعة مذاكرة مكتملة (+10 XP)");
+notify("ساعة كاملة! +10 XP 🏆");
+playAchievementSound();
 }
 
-function restoreTimer() {
-    const saved = JSON.parse(
-        localStorage.getItem("studyQuestTimer") || "null"
-    );
-
-    if (!saved) return;
-
-    remaining = saved.remaining;
-    isBreak = saved.isBreak;
-    focusMinutes = saved.focusMinutes;
-    breakMinutes = saved.breakMinutes;
-    currentSubject = saved.currentSubject;
-
-    if (saved.running) {
-        running = true;
-        lastTick = saved.lastTick;
-
-        tick();
-
-        if (running) {
-            interval = setInterval(tick, 250);
-        }
-    }
-
-    updateClock();
+checkDailyGoal();
+checkAchievements();
 }
 
-// ==========================
-// XP & REWARDS
-// ==========================
+function tick(){
+if(!running)return;
 
-function reward(type) {
+const now=Date.now();
+const elapsed=Math.floor((now-lastTick)/1000);
 
-    if (type === "homework") {
-        addXP(15, "واجب كامل مع التصحيح");
-    }
+if(elapsed<=0)return;
 
-    if (type === "lesson") {
-        addXP(20, "إنهاء درس وفهمه");
-    }
+lastTick+=elapsed*1000;
 
-    if (type === "review") {
-        addXP(10, "مراجعة أخطاء امتحان سابق");
-    }
-
-    if (type === "exam") {
-
-        prepareAudio();
-
-        const input = prompt(
-            "اكتب درجتك كنسبة مئوية من 0 إلى 100، أو اتركها فارغة:"
-        );
-
-        if (input === null) return;
-
-        const score = input.trim() === "" ? null : Number(input);
-
-        if (score !== null &&
-            (!Number.isFinite(score) || score < 0 || score > 100)) {
-            notify("اكتب نسبة صحيحة من 0 إلى 100");
-            return;
-        }
-
-        data.exams++;
-        data.xp += 25;
-
-        history("إنهاء امتحان شامل (+25 XP)");
-
-        if (score !== null && score >= 90) {
-            data.xp += 15;
-            history("درجة 90% أو أكثر (+15 XP)");
-        }
-
-        const day = today();
-
-        data.examDates[day] = (data.examDates[day] || 0) + 1;
-
-        if (data.examDates[day] === 2) {
-            data.xp += 10;
-            history("إنهاء امتحانين في يوم واحد (+10 XP)");
-        }
-
-        checkAchievements();
-        save();
-        render();
-
-        notify("تم تسجيل الامتحان بنجاح!");
-
-        playAchievementSound();
-    }
+if(!isBreak){
+for(let i=0;i<elapsed;i++)recordSecond();
 }
 
-// ==========================
-// ACHIEVEMENTS
-// ==========================
+remaining=Math.max(0,remaining-elapsed);
 
-function unlock(id, title, description, emoji) {
+updateClock();
+save();
+render();
 
-    if (data.achievements.some(a => a.id === id)) return;
+if(remaining===0){
+running=false;
+clearInterval(interval);
+interval=null;
 
-    data.achievements.push({
-        id,
-        title,
-        description,
-        emoji,
-        date: new Date().toLocaleDateString("ar-EG")
-    });
+document.getElementById("timerStatus").textContent="انتهت الجلسة! أحسنت.";
+notify("انتهت الجلسة!");
 
-    history("إنجاز جديد: " + title);
+if(!isBreak)playAchievementSound();
+
+saveTimer();
+}
 }
 
-function checkDailyGoal() {
+function startTimer(){
+if(running)return;
 
-    const seconds = data.daily[today()] || 0;
+prepareAudio();
 
-    if (seconds >= data.goal * 3600 &&
-        !data.daily[today() + "_awarded"]) {
+if(remaining<=0)
+remaining=(isBreak?breakMinutes:focusMinutes)*60;
 
-        data.daily[today() + "_awarded"] = true;
+currentSubject=document.getElementById("subject").value;
 
-        data.xp += 10;
+running=true;
+lastTick=Date.now();
 
-        history("تحقيق هدف اليوم (+10 XP)");
+interval=setInterval(tick,250);
 
-        notify("حققت هدفك اليومي! +10 XP");
+document.getElementById("timerStatus").textContent=
+isBreak?"وقت الراحة":"المذاكرة جارية...";
 
-        playAchievementSound();
-    }
+saveTimer();
 }
 
-function checkAchievements() {
+function pauseTimer(){
+if(!running)return;
 
-    if (data.exams >= 10) {
-        unlock("exam10", "Exam Hunter",
-            "أنهيت 10 امتحانات", "🎯");
-    }
+tick();
 
-    if (data.totalSeconds >= 36000) {
-        unlock("tenHours", "10 Hours",
-            "وصلت إلى 10 ساعات مذاكرة", "🔥");
-    }
+running=false;
+clearInterval(interval);
+interval=null;
 
-    if (data.totalSeconds >= 180000) {
-        unlock("fiftyHours", "50 Hours",
-            "وصلت إلى 50 ساعة مذاكرة", "🏆");
-    }
+saveTimer();
+
+document.getElementById("timerStatus").textContent=
+"المؤقت متوقف مؤقتًا.";
 }
 
-// ==========================
-// LEVEL SYSTEM
-// ==========================
+function resetTimer(){
+if(running)tick();
 
-const levels = [
-    ["Beginner", 0, 100],
-    ["Learner", 100, 250],
-    ["Achiever", 250, 500],
-    ["Advanced", 500, 850],
-    ["Expert", 850, 1300],
-    ["Master", 1300, 2000],
-    ["Elite", 2000, 3000]
+running=false;
+clearInterval(interval);
+interval=null;
+
+remaining=(isBreak?breakMinutes:focusMinutes)*60;
+
+updateClock();
+saveTimer();
+
+document.getElementById("timerStatus").textContent=
+"الجلسة انتهت. وقتك المسجل محفوظ.";
+}
+
+function startBreak(){
+if(running){
+notify("أوقف المؤقت أولًا");
+return;
+}
+
+isBreak=!isBreak;
+remaining=(isBreak?breakMinutes:focusMinutes)*60;
+
+updateClock();
+
+document.getElementById("timerStatus").textContent=
+isBreak?"وضع الاستراحة":"وضع التركيز";
+
+saveTimer();
+}
+
+function saveTimer(){
+localStorage.setItem("studyQuestTimer",JSON.stringify({
+remaining,
+running:false,
+isBreak,
+focusMinutes,
+breakMinutes,
+currentSubject
+}));
+}
+
+function restoreTimer(){
+try{
+const s=JSON.parse(localStorage.getItem("studyQuestTimer")||"null");
+
+if(!s)return;
+
+remaining=Math.max(0,Number(s.remaining)||1500);
+isBreak=!!s.isBreak;
+focusMinutes=s.focusMinutes||25;
+breakMinutes=s.breakMinutes||5;
+currentSubject=s.currentSubject||"Math";
+running=false;
+
+document.getElementById("timerStatus").textContent=
+"تم استرجاع المؤقت متوقفًا — اضغط ابدأ للمتابعة.";
+
+}catch(e){}
+}
+
+// ================= REWARDS =================
+
+function reward(type){
+
+if(type==="homework")
+return addXP(15,"واجب كامل مع التصحيح");
+
+if(type==="lesson")
+return addXP(20,"إنهاء درس وفهمه");
+
+if(type==="review")
+return addXP(10,"مراجعة أخطاء امتحان سابق");
+
+if(type==="exam"){
+
+prepareAudio();
+
+const v=prompt(
+"اكتب درجتك كنسبة مئوية من 0 إلى 100، أو اتركها فارغة:"
+);
+
+if(v===null)return;
+
+const score=v.trim()===""?null:Number(v);
+
+if(score!==null&&(!Number.isFinite(score)||score<0||score>100)){
+notify("اكتب نسبة صحيحة من 0 إلى 100");
+return;
+}
+
+data.exams++;
+data.xp+=25;
+
+addHistoryEntry("إنهاء امتحان شامل (+25 XP)");
+
+if(score!==null&&score>=90){
+data.xp+=15;
+addHistoryEntry("درجة 90% أو أكثر (+15 XP)");
+}
+
+const d=today();
+
+data.examDates[d]=(data.examDates[d]||0)+1;
+
+if(data.examDates[d]===2){
+data.xp+=10;
+addHistoryEntry("إنهاء امتحانين في يوم واحد (+10 XP)");
+}
+
+checkAchievements();
+save();
+render();
+
+notify("تم تسجيل الامتحان بنجاح!");
+playAchievementSound();
+}
+}
+
+// ================= DASHBOARD =================
+
+const levels=[
+["Beginner",0,100],
+["Learner",100,250],
+["Achiever",250,500],
+["Advanced",500,850],
+["Expert",850,1300],
+["Master",1300,2000],
+["Elite",2000,3000]
 ];
 
-// ==========================
-// DAILY GOAL
-// ==========================
+function saveGoal(){
+data.goal=Math.max(
+1,
+Math.min(12,Number(document.getElementById("dailyGoal").value)||2)
+);
 
-function saveGoal() {
-    const value = Math.max(
-        1,
-        Math.min(12,
-            Number(document.getElementById("dailyGoal").value) || 2
-        )
-    );
+if((data.daily[today()]||0)>=data.goal*3600)
+checkDailyGoal();
 
-    data.goal = value;
-
-    save();
-    render();
-
-    notify("تم حفظ الهدف اليومي");
+save();
+render();
+notify("تم حفظ الهدف اليومي");
 }
 
-// ==========================
-// DASHBOARD
-// ==========================
-
-function totalTime(seconds) {
-    return Math.floor(seconds / 3600) + "h " +
-        String(Math.floor(seconds % 3600 / 60)).padStart(2, "0") + "m";
+function totalTime(s){
+return Math.floor(s/3600)+"h "+
+String(Math.floor(s%3600/60)).padStart(2,"0")+"m";
 }
 
-function render() {
+function render(){
 
-    document.getElementById("xp").textContent = data.xp;
+document.getElementById("xp").textContent=data.xp;
 
-    document.getElementById("totalHours").textContent =
-        totalTime(data.totalSeconds);
+document.getElementById("totalHours").textContent=
+totalTime(data.totalSeconds);
 
-    document.getElementById("examCount").textContent = data.exams;
+document.getElementById("examCount").textContent=data.exams;
 
-    document.getElementById("achievementCount").textContent =
-        data.achievements.length;
+document.getElementById("achievementCount").textContent=
+data.achievements.length;
 
-    let level = levels[0];
+let lv=levels[0];
 
-    for (const item of levels) {
-        if (data.xp >= item[1]) level = item;
-    }
+for(const x of levels)
+if(data.xp>=x[1])lv=x;
 
-    document.getElementById("level").textContent = level[0];
+document.getElementById("level").textContent=lv[0];
 
-    document.getElementById("levelText").textContent =
-        data.xp + " / " + level[2] + " XP";
+document.getElementById("levelText").textContent=
+data.xp+" / "+lv[2]+" XP";
 
-    document.getElementById("levelProgress").style.width =
-        Math.min(100,
-            (data.xp - level[1]) /
-            (level[2] - level[1]) * 100
-        ) + "%";
+document.getElementById("levelProgress").style.width=
+Math.min(100,(data.xp-lv[1])/(lv[2]-lv[1])*100)+"%";
 
-    document.getElementById("dailyGoal").value = data.goal;
+document.getElementById("dailyGoal").value=data.goal;
 
-    const dailySeconds = data.daily[today()] || 0;
+const ds=data.daily[today()]||0;
 
-    document.getElementById("dailyProgressText").textContent =
-        totalTime(dailySeconds) + " / " + data.goal + " ساعة";
+document.getElementById("dailyProgressText").textContent=
+totalTime(ds)+" / "+data.goal+" ساعة";
 
-    document.getElementById("dailyProgress").style.width =
-        Math.min(100,
-            dailySeconds / (data.goal * 3600) * 100
-        ) + "%";
+document.getElementById("dailyProgress").style.width=
+Math.min(100,ds/(data.goal*3600)*100)+"%";
 
-    renderSubjects();
-    renderAchievements();
-    renderHistory();
+renderSubjects();
+renderAchievements();
+renderHistory();
 }
 
-function renderSubjects() {
+function renderSubjects(){
 
-    const names = [
-        "Math", "Science", "English",
-        "Arabic", "Studies", "Other"
-    ];
+const names=[
+"Math","Science","English","Arabic","Studies","Other"
+];
 
-    const max = Math.max(
-        1,
-        ...names.map(n => data.subjects[n] || 0)
-    );
+const max=Math.max(
+1,
+...names.map(n=>data.subjects[n]||0)
+);
 
-    document.getElementById("subjects").innerHTML =
-        names.map(name => {
+document.getElementById("subjects").innerHTML=
+names.map(n=>{
 
-            const seconds = data.subjects[name] || 0;
-            const percent = seconds / max * 100;
+const s=data.subjects[n]||0;
 
-            return `
-            <div class="subject">
-                <div class="row">
-                    <b>${name}</b>
-                    <span>${totalTime(seconds)}</span>
-                </div>
-                <div class="subject-bar">
-                    <div style="width:${percent}%"></div>
-                </div>
-            </div>
-            `;
-        }).join("");
+return `
+<div class="subject">
+<div class="row">
+<b>${n}</b>
+<span>${totalTime(s)}</span>
+</div>
+<div class="subject-bar">
+<div style="width:${s/max*100}%"></div>
+</div>
+</div>
+`;
+
+}).join("");
 }
 
-function renderAchievements() {
+function renderAchievements(){
 
-    const box = document.getElementById("achievements");
+const b=document.getElementById("achievements");
 
-    if (!data.achievements.length) {
-        box.textContent = "أول إنجاز مستنيك!";
-        return;
-    }
-
-    box.innerHTML = data.achievements.slice().reverse().map(a => `
-        <div class="achievement">
-            ${a.emoji} <b>${a.title}</b>
-            <br>
-            <small>${a.description} — ${a.date}</small>
-        </div>
-    `).join("");
+if(!data.achievements.length){
+b.textContent="أول إنجاز مستنيك!";
+return;
 }
 
-
-// ==========================
-// ACTIVITY HISTORY
-// ==========================
-
-let historyExpanded = false;
-
-function toggleHistory() {
-    historyExpanded = !historyExpanded;
-    renderHistory();
+b.innerHTML=data.achievements.slice().reverse().map(a=>`
+<div class="achievement">
+${a.emoji} <b>${a.title}</b><br>
+<small>${a.description} — ${a.date}</small>
+</div>
+`).join("");
 }
 
-function renderHistory() {
+let historyExpanded=false;
 
-    const box = document.getElementById("history");
-
-    if (!data.history.length) {
-        box.textContent = "ابدأ رحلتك!";
-        return;
-    }
-
-    const visibleHistory = historyExpanded
-        ? data.history
-        : data.history.slice(0, 5);
-
-    box.innerHTML = visibleHistory.map(h => `
-        <div class="history-item">
-            ${h.message}
-            <small>${h.date}</small>
-        </div>
-    `).join("");
-
-    if (data.history.length > 5) {
-
-        const button = document.createElement("button");
-
-        button.className = "history-toggle secondary";
-
-        button.textContent = historyExpanded
-            ? "Show Less"
-            : `Show More (${data.history.length - 5})`;
-
-        button.onclick = toggleHistory;
-
-        box.appendChild(button);
-    }
+function toggleHistory(){
+historyExpanded=!historyExpanded;
+renderHistory();
 }
 
+function renderHistory(){
 
-// ==========================
-// BACKUP
-// ==========================
+const b=document.getElementById("history");
 
-function exportData() {
-
-    const blob = new Blob(
-        [JSON.stringify(data, null, 2)],
-        { type: "application/json" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "study-quest-backup.json";
-
-    link.click();
-
-    URL.revokeObjectURL(url);
+if(!data.history.length){
+b.textContent="ابدأ رحلتك!";
+return;
 }
 
-// ==========================
-// INITIALIZATION
-// ==========================
+const list=historyExpanded?
+data.history:
+data.history.slice(0,5);
+
+b.innerHTML=list.map(h=>`
+<div class="history-item">
+${h.message}
+<small>${h.date}</small>
+</div>
+`).join("");
+
+if(data.history.length>5){
+
+const btn=document.createElement("button");
+
+btn.className="history-toggle";
+
+btn.textContent=historyExpanded?
+"Show Less":
+`Show More (${data.history.length-5})`;
+
+btn.onclick=toggleHistory;
+
+b.appendChild(btn);
+}
+}
+
+function exportData(){
+
+const blob=new Blob(
+[JSON.stringify(data,null,2)],
+{type:"application/json"}
+);
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=url;
+a.download="study-quest-backup.json";
+a.click();
+
+URL.revokeObjectURL(url);
+}
+
+// ================= TRIGLAB NAVIGATION =================
+
+function openTrigLab(){
+
+if(running)pauseTimer();
+
+document.getElementById("homePage").classList.add("hidden");
+
+document.getElementById("trigLabPage").classList.remove("hidden");
+
+showTrigPanel("solver");
+
+window.scrollTo(0,0);
+}
+
+function backToStudyQuest(){
+
+document.getElementById("trigLabPage").classList.add("hidden");
+
+document.getElementById("homePage").classList.remove("hidden");
+
+window.scrollTo(0,0);
+}
+
+function showTrigPanel(name){
+
+document.querySelectorAll("#trigLabPage .trig-panel")
+.forEach(p=>{
+p.classList.toggle("active",p.id==="panel-"+name);
+});
+
+document.querySelectorAll("#trigLabPage .nav-btn")
+.forEach(b=>{
+b.classList.toggle("active",b.dataset.panel===name);
+});
+}
+
+document.querySelectorAll("#trigLabPage .nav-btn")
+.forEach(b=>{
+b.addEventListener("click",()=>{
+showTrigPanel(b.dataset.panel);
+});
+});
+
+// ================= TRIGLAB CALCULATIONS =================
+
+function readNum(id){
+
+const raw=document.getElementById(id).value.trim();
+
+return raw===""?null:Number(raw);
+}
+
+function fmt(n){
+
+return Number(n).toFixed(6).replace(/\.?0+$/,"");
+}
+
+function result(id,msg,ok=true){
+
+const el=document.getElementById(id);
+
+el.className="result "+(ok?"success":"error");
+
+el.textContent=msg;
+}
+
+function clearTriangle(){
+
+["triO","triA","triH","triTheta"].forEach(id=>{
+document.getElementById(id).value="";
+});
+
+const e=document.getElementById("triResult");
+
+e.className="result";
+e.textContent="Your result will appear here.";
+}
+
+function calculateTriangle(){
+
+const O=readNum("triO");
+const A=readNum("triA");
+const H=readNum("triH");
+const theta=readNum("triTheta");
+
+const known=[O,A,H,theta].filter(v=>v!==null).length;
+
+const fail=m=>result("triResult",m,false);
+
+if([O,A,H,theta].some(v=>v!==null&&!Number.isFinite(v)))
+return fail("Please enter valid numbers.");
+
+if([O,A,H].some(v=>v!==null&&v<=0))
+return fail("All side lengths must be greater than zero.");
+
+if(theta!==null&&(theta<=0||theta>=90))
+return fail("θ must be greater than 0° and less than 90°.");
+
+if(known<2)
+return fail("Not enough information. Enter two sides, or one side and θ.");
+
+let o=O,a=A,h=H,t=theta;
+
+const rad=d=>d*Math.PI/180;
+const deg=r=>r*180/Math.PI;
+
+if(o!==null&&a!==null){
+
+h=Math.hypot(o,a);
+t=deg(Math.atan2(o,a));
+
+}else if(o!==null&&h!==null){
+
+if(h<=o)
+return fail("Invalid triangle: H must be greater than O.");
+
+a=Math.sqrt(h*h-o*o);
+t=deg(Math.asin(o/h));
+
+}else if(a!==null&&h!==null){
+
+if(h<=a)
+return fail("Invalid triangle: H must be greater than A.");
+
+o=Math.sqrt(h*h-a*a);
+t=deg(Math.acos(a/h));
+
+}else if(t!==null&&o!==null){
+
+a=o/Math.tan(rad(t));
+h=o/Math.sin(rad(t));
+
+}else if(t!==null&&a!==null){
+
+o=a*Math.tan(rad(t));
+h=a/Math.cos(rad(t));
+
+}else if(t!==null&&h!==null){
+
+o=h*Math.sin(rad(t));
+a=h*Math.cos(rad(t));
+
+}else{
+
+return fail("These values do not provide enough independent information.");
+
+}
+
+if(!(h>o&&h>a&&o>0&&a>0))
+return fail("Invalid right triangle. H must be greater than both legs.");
+
+const beta=90-t;
+
+const close=(x,y)=>
+Math.abs(x-y)<=Math.max(1,Math.abs(y))*1e-5;
+
+if(
+(O!==null&&!close(O,o))||
+(A!==null&&!close(A,a))||
+(H!==null&&!close(H,h))||
+(theta!==null&&!close(theta,t))
+){
+return fail("The supplied values are inconsistent. Please check the inputs.");
+}
+
+result(
+"triResult",
+`Opposite (O): ${fmt(o)}
+Adjacent (A): ${fmt(a)}
+Hypotenuse (H): ${fmt(h)}
+Angle θ: ${fmt(t)}°
+Other acute angle β: ${fmt(beta)}°
+
+Pythagorean check: ${fmt(o*o)} + ${fmt(a*a)} = ${fmt(h*h)}`,
+true
+);
+}
+
+function calculatePOL(){
+
+const x=readNum("polX");
+const y=readNum("polY");
+
+if(x===null||y===null||!Number.isFinite(x)||!Number.isFinite(y))
+return result("polResult","Enter valid values for both x and y.",false);
+
+const r=Math.hypot(x,y);
+
+const theta=(Math.atan2(y,x)*180/Math.PI+360)%360;
+
+result(
+"polResult",
+`r = ${fmt(r)}
+θ = ${fmt((x===0&&y===0)?0:theta)}°`,
+true
+);
+}
+
+function calculateREC(){
+
+const r=readNum("recR");
+const t=readNum("recTheta");
+
+if(
+r===null||
+t===null||
+!Number.isFinite(r)||
+!Number.isFinite(t)||
+r<0
+)
+return result("recResult","Enter a valid non-negative radius and a valid angle.",false);
+
+const x=r*Math.cos(t*Math.PI/180);
+const y=r*Math.sin(t*Math.PI/180);
+
+result(
+"recResult",
+`x = ${fmt(Math.abs(x)<1e-10?0:x)}
+y = ${fmt(Math.abs(y)<1e-10?0:y)}`,
+true
+);
+}
+
+function clearPythagoras(){
+
+["pyA","pyB","pyC"].forEach(id=>{
+document.getElementById(id).value="";
+});
+
+const e=document.getElementById("pyResult");
+
+e.className="result";
+e.textContent="Your result will appear here.";
+}
+
+function calculatePythagoras(){
+
+const a=readNum("pyA");
+const b=readNum("pyB");
+const c=readNum("pyC");
+
+const v=[a,b,c];
+
+if(v.some(x=>x!==null&&(!Number.isFinite(x)||x<=0)))
+return result("pyResult","All entered sides must be positive numbers.",false);
+
+const n=v.filter(x=>x!==null).length;
+
+if(n<2)
+return result("pyResult","Enter at least two sides.",false);
+
+if(n===3){
+
+if(c<=a||c<=b)
+return result("pyResult","C must be the hypotenuse and greater than both legs.",false);
+
+const lhs=a*a+b*b;
+const rhs=c*c;
+const tol=Math.max(1,rhs)*1e-6;
+
+return Math.abs(lhs-rhs)<=tol?
+result(
+"pyResult",
+`The values form a right triangle.
+${fmt(a*a)} + ${fmt(b*b)} = ${fmt(c*c)}`,
+true
+):
+result("pyResult","These values do not satisfy the Pythagorean theorem.",false);
+}
+
+if(a!==null&&b!==null){
+
+const hyp=Math.hypot(a,b);
+
+return result(
+"pyResult",
+`Hypotenuse C = √(${fmt(a*a)} + ${fmt(b*b)}) = ${fmt(hyp)}`,
+true
+);
+}
+
+if(c!==null&&a!==null){
+
+if(c<=a)
+return result("pyResult","Hypotenuse C must be greater than side A.",false);
+
+return result(
+"pyResult",
+`Missing side B = √(${fmt(c*c)} − ${fmt(a*a)}) = ${fmt(Math.sqrt(c*c-a*a))}`,
+true
+);
+}
+
+if(c!==null&&b!==null){
+
+if(c<=b)
+return result("pyResult","Hypotenuse C must be greater than side B.",false);
+
+return result(
+"pyResult",
+`Missing side A = √(${fmt(c*c)} − ${fmt(b*b)}) = ${fmt(Math.sqrt(c*c-b*b))}`,
+true
+);
+}
+}
+
+// ================= INITIALIZATION =================
 
 restoreTimer();
 updateClock();
 render();
 
-setInterval(() => {
-    if (running) {
-        tick();
-        saveTimer();
-    }
-}, 1000);
+setInterval(()=>{
+if(running){
+tick();
+saveTimer();
+}
+},1000);
 
-window.addEventListener("beforeunload", () => {
-    if (running) {
-        tick();
-        saveTimer();
-    }
+window.addEventListener("beforeunload",()=>{
+if(running){
+tick();
+saveTimer();
+}
 });
 
 </script>
-
-
-<style>
-.site-footer {
-    text-align: center;
-    padding: 25px 10px;
-    margin-top: 35px;
-    color: #aaa;
-    border-top: 1px solid #333;
-    font-size: 13px;
-}
-.site-footer strong {
-    display: block;
-    color: #fff;
-    font-size: 15px;
-    margin: 8px 0;
-}
-.site-footer small {
-    color: #777;
-}
-</style>
-
-<footer class="site-footer">
-    <p>Made with passion & curiosity</p>
-    <strong>By Adam wael</strong>
-    <small>Study Quest © 2026</small>
-</footer>
-
-<style>
-.site-footer {
-    text-align: center;
-    padding: 25px 10px;
-    margin-top: 35px;
-    color: #aaa;
-    border-top: 1px solid #333;
-    font-size: 13px;
-}
-.site-footer strong {
-    display: block;
-    color: #fff;
-    font-size: 15px;
-    margin: 8px 0;
-}
-.site-footer small {
-    color: #777;
-}
-</style>
 
 </body>
 </html>
